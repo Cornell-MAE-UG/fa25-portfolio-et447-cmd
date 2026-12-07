@@ -1,0 +1,120 @@
+---
+layout: project
+title: MAE3260 Final Project Portfolio: Dissection of Sphero Robot
+description: GitHub Page
+image: spaceship-design.png
+---
+
+# Abstract
+This project focuses on the Sphero robot – is a small robot inside a spherical polycarbonate shell. It is sold for children’s STEM kits to encourage exploration of programming and robotics. 
+
+A Sphero robot uses a variety of sensors to track motion and orientation. Sphero robots use an IMU (Inertial Measurement Unit) that includes an accelerometer and gyroscope, as well as motor encoders. Some also use IR sensors, light sensors, magnetometers (compass) and colour sensors. 
+We selected this project because of the wide range of systems it uses to track its motion and orientation in space, which we hope to study in greater detail through this group work.
+
+An exploded view of the sphero is shown to the left for reference.
+
+#My Role
+
+I took a holistic look at the system and modelled the interaction between the movement of the internal system and the movement of the sphero. The result was a simple second-order system. I then defined a state-space model and a transfer function. 
+
+#Topic Description
+
+When a sphero starts moving and stops moving, it wobbles. The goal of this section is to model the wobbling as a second-order system. In this case, the sphero can be modelled as a pendulum (internal components) inside a sphere (the outer shell).  
+
+#Table of variables
+
+| Variable | Description |
+| :---: | :--- |
+| $$m_i$$ | Mass of internal components |
+| $$m_s$$ | Mass of the Sphero shell |
+| $$J_1, J_2$$ | Moments of inertia of inner and outer components, respectively |
+| $$b$$ | Combined damping coefficient |
+| $$\tau$$ | Net torque on the Sphero from the motors |
+| $$R$$ | Outer radius of Sphero |
+| $$d$$ | Vertical distance between internal COM and center of outer shell |
+
+#Derivation of Mechanical model
+
+![Derivation of mechanical model](default.png)
+
+**Result:**
+$$
+\tau = J_1 \ddot{\theta} + c \ddot{\phi}
+$$
+ 
+$$
+\tau = J_2 \dot{\phi} + c \ddot{\theta} + m_i g d \phi
+$$
+
+#State-space model
+
+The result of the mechanical model is a second order system, with the following state space model. 
+
+![Derivation of state-space model](default.png)
+
+**Result:**
+ 
+$$
+\mathbf{B} =
+\begin{bmatrix}
+b_1 \\
+b_2
+\end{bmatrix}
+$$
+ 
+**2x2 matrix**
+ 
+$$
+\mathbf{A} =
+\begin{bmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{bmatrix}
+$$
+ 
+**1x1 matrix**
+ 
+$$
+\mathbf{u} =
+\begin{bmatrix}
+\tau
+\end{bmatrix}
+$$
+ 
+**Combined**
+ 
+$$
+\begin{bmatrix}
+\dot{x}_1 \\
+\dot{x}_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\
+x_2
+\end{bmatrix}
++
+\begin{bmatrix}
+b_1 \\
+b_2
+\end{bmatrix}
+\begin{bmatrix}
+\tau
+\end{bmatrix}
+$$
+ 
+
+#Finding Transfer function
+
+This transfer function shows the effect of the resultant torque on the sphero on the movement of the internal pendulum.
+
+![Derivation of transfer function](default.png)
+
+**Result:**
+$$
+G(s) = \frac{\Phi(s)}{\tau(s)} = \frac{1}{J_2 s^2 + b s + \left( \dfrac{c^2}{J_1} + m_i g d \right)}
+$$
